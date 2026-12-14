@@ -13,5 +13,27 @@
 
   "labels": [
     "dependencies"
+  ],
+
+  "packageRules": [
+    {
+      "description": "Group related non-major Routine CI helpers updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "raven-actions/actionlint"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest",
+        "minor",
+        "patch"
+      ],
+      "groupName": "Routine CI helpers",
+      "groupSlug": "routine-ci-helpers"
+    }
   ]
 }
