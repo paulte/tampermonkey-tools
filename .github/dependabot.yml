@@ -6,7 +6,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    # Renovate handles Actions version updates; Dependabot security updates are separate.
+    open-pull-requests-limit: 0
     groups:
       github-actions:
         patterns:
