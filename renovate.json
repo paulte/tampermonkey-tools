@@ -36,6 +36,7 @@
         "minor",
         "patch"
       ],
+      "minimumReleaseAge": "7 days",
       "groupName": "Routine CI helpers",
       "groupSlug": "routine-ci-helpers"
     }
