@@ -17,6 +17,10 @@
 
   "packageRules": [
     {
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "Group related non-major Routine CI helpers updates",
       "matchManagers": [
         "github-actions"
