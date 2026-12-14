@@ -26,7 +26,7 @@ jobs:
     name: Scan
     runs-on: ubuntu-latest
     container:
-      image: semgrep/semgrep
+      image: semgrep/semgrep@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -35,11 +35,12 @@ jobs:
 
       - name: Run Semgrep CI
         run: |
-          if [ -z "$SEMGREP_APP_TOKEN" ]; then
-            echo "::error::SEMGREP_APP_TOKEN is required for the Semgrep dashboard"
-            exit 1
+          if [ -n "$SEMGREP_APP_TOKEN" ]; then
+            semgrep ci --no-suppress-errors --sarif-output=semgrep.sarif
+          else
+            echo "::warning::SEMGREP_APP_TOKEN is not set; scanning with Semgrep Community Edition and uploading findings to GitHub only."
+            semgrep scan --config auto --strict --sarif-output=semgrep.sarif
           fi
-          semgrep ci --no-suppress-errors --sarif-output=semgrep.sarif
         env:
           SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
 
