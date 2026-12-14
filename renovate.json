@@ -13,5 +13,32 @@
 
   "labels": [
     "dependencies"
+  ],
+
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Group related non-major Routine CI helpers updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "raven-actions/actionlint"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest",
+        "minor",
+        "patch"
+      ],
+      "minimumReleaseAge": "7 days",
+      "groupName": "Routine CI helpers",
+      "groupSlug": "routine-ci-helpers"
+    }
   ]
 }

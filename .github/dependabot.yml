@@ -8,6 +8,8 @@ updates:
       interval: "weekly"
     # Renovate handles Actions version updates; Dependabot security updates are separate.
     open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         patterns:
@@ -22,6 +24,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       pre-commit-hooks:
